@@ -16,6 +16,8 @@ Edge Functions under `supabase/functions/`:
 | `credentials` | on | Project admin / hub admin; rotates push secret or stores encrypted GitHub token |
 | `push` | on | Project admin; decrypts token and commits locale files + `manifest.json` |
 
+`credentials` and `push` decrypt with the Edge Function secret `CREDENTIALS_ENCRYPTION_KEY` (long random string, not a user JWT and not an Action secret). It is set on the live project; the value is not in git. See [Hub bootstrap](Hub-Bootstrap). Without it, Admin save-token and push-to-repo fail.
+
 ## First-push flag
 
 Body field `initialApproval`: `approved` or `unapproved`. Omitted or unrecognized → `unapproved`. Applies only when the project has no `head_version_hash` yet. `approved` stamps non-empty translations with the current English `en_fp` and `approved_at` at push time; `approved_by` is null (UI: “initial import”). Later pushes ignore the flag and use sticky rules from [Sticky approvals](Sticky-Approvals).
@@ -28,6 +30,7 @@ Same version hash twice is a no-op.
 
 ## See also
 
+- [Hub bootstrap](Hub-Bootstrap)
 - [Supabase hub schema](Supabase-Hub-Schema)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
 - [Keep-alive workflow](Keep-Alive-Workflow)

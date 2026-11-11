@@ -28,9 +28,14 @@ Postgres schema for the multi-project translation hub, applied from `supabase/mi
 
 Auth helpers live in private schema `app` (`is_hub_admin`, `is_project_admin`, `can_review`, …). Mutations for approve / unapprove / save and lease claim/release/heartbeat are RPCs that check the lease holder.
 
+`authenticated` must have `USAGE` on schema `app`. Without it, the browser fails with `permission denied for schema app` even when RLS would allow the row. The grant is in the hub migration (`postgres`, `service_role`, `authenticated`) and is applied on the live project.
+
+`public.hub_admins` includes the signed-in GitHub user `creinkin` so that account can create projects. The uuid is in Supabase Auth, not in this wiki. Live ref and secrets: [Hub bootstrap](Hub-Bootstrap).
+
 ## See also
 
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [Hub bootstrap](Hub-Bootstrap)
 - [Ingest and credentials](Ingest-And-Credentials)
 - [Sticky approvals](Sticky-Approvals)
 - [Locale lease](Locale-Lease)

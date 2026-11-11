@@ -31,6 +31,7 @@ Catalog of all wiki pages, organized by category.
 - [Supabase hub schema](Supabase-Hub-Schema) — Tables, RLS, RPCs
 - [Ingest and credentials](Ingest-And-Credentials) — Edge Functions and first-push flag
 - [Keep-alive workflow](Keep-Alive-Workflow) — Daily restore / activity ping
+- [Hub bootstrap](Hub-Bootstrap) — Live project ref, secret names, least-privilege PAT
 - [Render deployment](Render-Deployment) — Legacy upstream host
 
 ## Sources

@@ -30,3 +30,4 @@ If Supabase is unreachable, the wake banner says the database is starting and as
 - [Markup preservation](Markup-Preservation)
 - [Locale lease](Locale-Lease)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [Hub bootstrap](Hub-Bootstrap)

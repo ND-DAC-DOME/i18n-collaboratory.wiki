@@ -24,6 +24,7 @@ Implemented on branch `feature/supabase-pages-hub` (2026-11-11):
 
 - Pages + Supabase Auth (GitHub + magic link), multi-project membership, sticky approvals with English diff, locale leases, browser zip download, admin push-to-repo, ingest with `initialApproval`, daily keep-alive workflow.
 - Schema: [Supabase hub schema](Supabase-Hub-Schema). Functions: [Ingest and credentials](Ingest-And-Credentials). Ops: [Keep-alive workflow](Keep-Alive-Workflow), `docs/DEPLOY.md`.
+- Live project `oonwmasekprdsepfyupq` (`i18n_collab`, EU), Pages, Edge Function secret, and Action secrets: [Hub bootstrap](Hub-Bootstrap). Operator reported those dashboard steps complete on 2026-11-11.
 
 ## Rejected alternatives
 
@@ -43,6 +44,7 @@ Continuing Render plus GitHub Contents as this fork’s shared backend.
 - [Supabase hub schema](Supabase-Hub-Schema)
 - [Ingest and credentials](Ingest-And-Credentials)
 - [Keep-alive workflow](Keep-Alive-Workflow)
+- [Hub bootstrap](Hub-Bootstrap)
 - [Render deployment](Render-Deployment)
 - [Sticky approvals](Sticky-Approvals)
 - [Locale lease](Locale-Lease)

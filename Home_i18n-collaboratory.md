@@ -26,6 +26,7 @@ LLM-maintained knowledge base for the multi-project translation review hub (GitH
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Pages + Supabase direction (implemented)
 - [Supabase hub schema](Supabase-Hub-Schema) — Database model
 - [Keep-alive workflow](Keep-Alive-Workflow) — Free-tier pause handling
+- [Hub bootstrap](Hub-Bootstrap) — Live project, secrets, and PAT scope
 - [Render deployment](Render-Deployment) — Legacy upstream host
 
 ### Sources

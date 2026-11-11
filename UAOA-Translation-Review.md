@@ -8,7 +8,7 @@ tags: [product, i18n, review]
 
 Multi-project translation review hub for a family of sites, starting from the UAOA course catalog. English (or the project `source_locale`) is read-only on the left; one target locale is on the right.
 
-This checkout is `ND-DAC-DOME/i18n-collaboratory`. Production is GitHub Pages + Supabase Auth/RLS (branch `feature/supabase-pages-hub`). Reviewers sign in with GitHub or magic link; roles are per project (`admin` / `reviewer`). The legacy typed-name gate and Render API remain only as historical/local paths.
+This checkout is `ND-DAC-DOME/i18n-collaboratory`. Production is GitHub Pages + Supabase Auth/RLS (branch `feature/supabase-pages-hub`). Live project ref, secret names, and the keep-alive token scope are on [Hub bootstrap](Hub-Bootstrap). Reviewers sign in with GitHub or magic link; roles are per project (`admin` / `reviewer`). The legacy typed-name gate and Render API remain only as historical/local paths.
 
 ## What a reviewer can do
 
