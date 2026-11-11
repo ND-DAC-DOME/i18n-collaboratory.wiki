@@ -11,3 +11,10 @@ Chronological record of wiki activity.
 - by: creinkin via cursor
 - Created wiki structure with namespaced navigation files
 - Ready for first ingest
+
+## [2026-11-11] ingest | UAOA Translation Review system
+- by: creinkin via cursor
+- Filed the static review UI, Python API, catalog leaf rule, sticky `enFp` approvals, and locale lease from this checkout
+- Recorded measured catalog size: 1020 leaves per locale in `data/*.json`, and approval counts on `state/approvals` (Czech 686 approved, other review locales 1013)
+- Recorded the decision to keep the layout and replace Render plus GitHub Contents with GitHub Pages and Supabase
+- Noted `scripts/sync_catalogs.py` still uses the monorepo `parents[3]` path, and `render.yaml` still names `jhendri4/uaoa-i18n-review`
