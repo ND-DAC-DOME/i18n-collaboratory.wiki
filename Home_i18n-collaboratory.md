@@ -19,7 +19,20 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
      curated human-facing nav surface, not a comprehensive catalog —
      leave that to the Index. -->
 
-*No categories yet. Add them here as the wiki grows.*
+### Product
+- [UAOA Translation Review](UAOA-Translation-Review) — Public review UI for course translations
+- [Review UI](Review-UI) — Static client and layout
+
+### Review behavior
+- [Sticky approvals](Sticky-Approvals) — English fingerprint on each stamp
+- [Locale lease](Locale-Lease) — One editor per language
+
+### Hosting
+- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Replace Render for this fork
+- [Render deployment](Render-Deployment) — Current upstream host, not the destination
+
+### Sources
+- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Operator notes from `README.md`
 
 ## Getting Started
 
