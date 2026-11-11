@@ -18,3 +18,9 @@ Chronological record of wiki activity.
 - Recorded measured catalog size: 1020 leaves per locale in `data/*.json`, and approval counts on `state/approvals` (Czech 686 approved, other review locales 1013)
 - Recorded the decision to keep the layout and replace Render plus GitHub Contents with GitHub Pages and Supabase
 - Noted `scripts/sync_catalogs.py` still uses the monorepo `parents[3]` path, and `render.yaml` still names `jhendri4/uaoa-i18n-review`
+
+## [2026-11-11] update | Supabase Pages hub implementation
+- by: creinkin via cursor
+- Recorded schema (`supabase/migrations`), Edge Functions (`ingest`, `credentials`, `push`), and static UI Auth/RLS rewrite on branch `feature/supabase-pages-hub`
+- Documented `initialApproval` first-push flag, browser zip download, admin push-to-repo, and daily keep-alive / restore workflow
+- Marked Render as legacy; production ops live in `docs/DEPLOY.md`
