@@ -1,0 +1,37 @@
+---
+type: entity
+up: "[[GitHub-Pages-Supabase-Target]]"
+partOf: "[[UAOA-Translation-Review]]"
+dependsOn: "[[Sticky-Approvals]]"
+tags: [supabase, schema, rls]
+---
+
+# Supabase hub schema
+
+Postgres schema for the multi-project translation hub, applied from `supabase/migrations/20261111140000_hub_schema.sql` on branch `feature/supabase-pages-hub`.
+
+## Tables
+
+| Table | Role |
+|---|---|
+| `hub_admins` | Who may create projects |
+| `projects` | slug, GitHub repo/branch/path, `source_locale`, `placeholder_style`, `rich_text`, `head_version_hash` |
+| `project_locales` | Extra locales beyond the source |
+| `project_members` | `admin` or `reviewer` per project |
+| `member_languages` | Locales a reviewer may edit |
+| `project_invites` | Email or GitHub login invites, applied on first sign-in via `accept_my_invites` |
+| `source_strings` | Current English text, note, `text_fp`, `previous_text` |
+| `translations` | Current locale text, sticky approval fields (`en_fp`, `stale`, …) |
+| `revisions` / `revision_changes` | One row per push; only English keys that changed |
+| `locale_leases` | One holder per project locale |
+| `project_credentials` | Push-secret hash + encrypted GitHub token (no SELECT for `authenticated`) |
+
+Auth helpers live in private schema `app` (`is_hub_admin`, `is_project_admin`, `can_review`, …). Mutations for approve / unapprove / save and lease claim/release/heartbeat are RPCs that check the lease holder.
+
+## See also
+
+- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [Ingest and credentials](Ingest-And-Credentials)
+- [Sticky approvals](Sticky-Approvals)
+- [Locale lease](Locale-Lease)
+- [Review API](Review-API)

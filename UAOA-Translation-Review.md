@@ -6,9 +6,9 @@ tags: [product, i18n, review]
 
 # UAOA Translation Review
 
-Public review UI for approving and editing United Against Online Abuse (UAOA) course translations, with English read-only on the left and one target locale on the right.
+Multi-project translation review hub for a family of sites, starting from the UAOA course catalog. English (or the project `source_locale`) is read-only on the left; one target locale is on the right.
 
-This checkout is the standalone fork `ND-DAC-DOME/i18n-collaboratory` (branch `main`). It was extracted from `tools/i18n-review` inside the UAOA e-learning monorepo and still carries upstream names (`UAOA`, `jhendri4/uaoa-i18n-review`). There is no account system: a reviewer types a display name, stored in `sessionStorage` under `uaoa.reviewer`.
+This checkout is `ND-DAC-DOME/i18n-collaboratory`. Production is GitHub Pages + Supabase Auth/RLS (branch `feature/supabase-pages-hub`). Reviewers sign in with GitHub or magic link; roles are per project (`admin` / `reviewer`). The legacy typed-name gate and Render API remain only as historical/local paths.
 
 ## What a reviewer can do
 

@@ -14,45 +14,36 @@ How should this fork host UAOA Translation Review after leaving the upstream Ren
 
 ## Options considered
 
-**Keep the static UI and the Python API on Render, with GitHub Contents as the database.** Matches the code today. Shared state is a git commit per save and per heartbeat. Free-tier sleep adds a 30–60 second wake, which the client special-cases. The token lives only on the server. `render.yaml` and `config.js` still name the upstream repo and API, not this fork.
+**Keep the static UI and the Python API on Render, with GitHub Contents as the database.** Matches the inherited code. Shared state is a git commit per save and per heartbeat. Free-tier sleep needs a wake banner.
 
-**GitHub Pages for the static client and Supabase for shared state.** The UI is already a static site (`index.html` plus three scripts and one stylesheet) whose only server need is the JSON API. Pages can host that tree. Supabase replaces the Contents API as the place locks, approvals, and catalog writes live, so the browser never holds a GitHub token and heartbeats are row updates rather than commits.
+**GitHub Pages for the static client and Supabase for shared state.** The UI is already a static site. Pages can host that tree from this **private** Team-plan repo (site remains public). Supabase replaces Contents API commits with rows, RLS, Auth, and Edge Functions.
 
 ## Decision
 
-Reuse the review concepts and the current layout. Serve the client on GitHub Pages. Replace the Render process with a Supabase backend. Do not treat Render, `render.yaml`, or the upstream `apiBase` as the destination for this fork.
+Implemented on branch `feature/supabase-pages-hub` (2026-11-11):
 
-Behaviors to keep while the backend changes:
-
-- English left, translation right; module sidebar; widget groups; search; `?locale=`.
-- Name gate with no account, unless a later decision replaces it. Supabase Auth was not chosen here.
-- One live [locale lease](Locale-Lease) per language, session-scoped, 15 minute default, clamp 5–180, heartbeat while the tab is open, release back to read-only.
-- [Sticky approvals](Sticky-Approvals): `enFp` is SHA-256 of the English text; unchanged English keeps the stamp; changed English is stale until re-approve; save clears that key.
-- [Markup preservation](Markup-Preservation): edit segments, reapply the English template, do not let reviewers rewrite tags or link targets.
-- Hide URL-only leaves from the review list.
-- Optimistic approve queue with a visible failure on the row.
-
-What changes: persistence. Today `data/*.json`, `state/approvals/*.json`, and `state/locks/*.json` are the schema, and GitHub mode commits those files. Supabase should store the same fields (catalog text, approval entry, lease record). It should not mirror commit-per-heartbeat. The wake banner and Render cold-start copy become obsolete once the API is not a sleeping free-tier web service. `scripts/sync_catalogs.py` still assumes the monorepo path `parents[3]/source/i18n` and must be re-homed or replaced before catalog import.
+- Pages + Supabase Auth (GitHub + magic link), multi-project membership, sticky approvals with English diff, locale leases, browser zip download, admin push-to-repo, ingest with `initialApproval`, daily keep-alive workflow.
+- Schema: [Supabase hub schema](Supabase-Hub-Schema). Functions: [Ingest and credentials](Ingest-And-Credentials). Ops: [Keep-alive workflow](Keep-Alive-Workflow), `docs/DEPLOY.md`.
 
 ## Rejected alternatives
 
-Continuing Render plus the GitHub Contents API as this fork’s shared backend. It works for the upstream repo, and it forces a git commit for every heartbeat, puts deploy config on the wrong GitHub repo (`jhendri4/uaoa-i18n-review`), and depends on a free-tier process that sleeps.
+Continuing Render plus GitHub Contents as this fork’s shared backend.
 
 ## Revisit triggers
 
 - A requirement that every translation save remain a git commit on the catalog files.
-- A decision to require real accounts (Supabase Auth) instead of the typed name plus `sessionId`.
-- Row-level security or anon-key exposure that cannot enforce “only the lease holder may write” without a server function.
-- Catalog size or HTML fields that do not fit the chosen table shape (1020 leaves per locale in this checkout).
+- Paid Supabase plan if free-tier pause or 500 MB database becomes insufficient.
+- Private Pages site (needs Enterprise Cloud).
 
 ## See also
 
 - [UAOA Translation Review](UAOA-Translation-Review)
 - [Review UI](Review-UI)
 - [Review API](Review-API)
+- [Supabase hub schema](Supabase-Hub-Schema)
+- [Ingest and credentials](Ingest-And-Credentials)
+- [Keep-alive workflow](Keep-Alive-Workflow)
 - [Render deployment](Render-Deployment)
-- [Locale lease](Locale-Lease)
 - [Sticky approvals](Sticky-Approvals)
+- [Locale lease](Locale-Lease)
 - [Catalog shape](Catalog-Shape)
-- [Markup preservation](Markup-Preservation)
-- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review)

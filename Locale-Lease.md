@@ -27,12 +27,13 @@ Heartbeat (`POST /api/lock/heartbeat`) extends `until` only for the holding `ses
 
 Mutations that require the holder: approve, approve-batch, unapprove, and translation save (`require_holder`). Catalog and approval reads do not. `loadLocale` paints catalogs before claim; a failed claim leaves the page read-only instead of blank.
 
-GitHub-backed mode writes a commit on claim, heartbeat, and release. Heartbeat commits are visible in `main` history (`i18n-review: heartbeat {locale}`). A database lease should update a row, not append a commit per heartbeat. See [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target).
+Production leases are Postgres rows (`locale_leases`) updated by RPCs — not git commits. The legacy Python server still commits on claim/heartbeat when `USE_GITHUB` is on; that path is not the hub backend.
 
 ## See also
 
 - [UAOA Translation Review](UAOA-Translation-Review)
 - [Review API](Review-API)
 - [Review UI](Review-UI)
+- [Supabase hub schema](Supabase-Hub-Schema)
 - [Render deployment](Render-Deployment)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)

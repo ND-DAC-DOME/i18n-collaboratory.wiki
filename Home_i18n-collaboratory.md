@@ -5,7 +5,7 @@ up: "[[index_i18n-collaboratory]]"
 
 # i18n-collaboratory
 
-Welcome to the project wiki. This is an LLM-maintained knowledge base that grows as the project evolves.
+LLM-maintained knowledge base for the multi-project translation review hub (GitHub Pages + Supabase).
 
 ## Navigation
 
@@ -13,11 +13,6 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - **[Log](log_i18n-collaboratory)** — Chronological record of wiki updates
 
 ## Categories
-
-<!-- As top-level categories emerge in index_i18n-collaboratory.md, mirror their
-     headers here with 1-3 representative links per category. This is a
-     curated human-facing nav surface, not a comprehensive catalog —
-     leave that to the Index. -->
 
 ### Product
 - [UAOA Translation Review](UAOA-Translation-Review) — Public review UI for course translations
@@ -28,16 +23,14 @@ Welcome to the project wiki. This is an LLM-maintained knowledge base that grows
 - [Locale lease](Locale-Lease) — One editor per language
 
 ### Hosting
-- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Replace Render for this fork
-- [Render deployment](Render-Deployment) — Current upstream host, not the destination
+- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Pages + Supabase direction (implemented)
+- [Supabase hub schema](Supabase-Hub-Schema) — Database model
+- [Keep-alive workflow](Keep-Alive-Workflow) — Free-tier pause handling
+- [Render deployment](Render-Deployment) — Legacy upstream host
 
 ### Sources
-- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Operator notes from `README.md`
+- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Operator notes from the original README
 
 ## Getting Started
 
-Ask your LLM to ingest key project documents:
-
-> "Read the README and any key docs, then build out the wiki with concept pages, entity pages, and cross-references."
-
-See [SCHEMA](SCHEMA_i18n-collaboratory) for wiki conventions and maintenance workflows.
+See [SCHEMA](SCHEMA_i18n-collaboratory) for wiki conventions. Deploy steps: `docs/DEPLOY.md` in the app repo.

@@ -16,19 +16,22 @@ Catalog of all wiki pages, organized by category.
 - [Log](log_i18n-collaboratory) — Wiki activity
 
 ## Product
-- [UAOA Translation Review](UAOA-Translation-Review) — What this fork is: public course-translation review, no accounts
-- [Review UI](Review-UI) — Static client (`index.html`, `app.js`, `config.js`, `styles.css`)
-- [Review API](Review-API) — Python `ThreadingHTTPServer` and its JSON routes
+- [UAOA Translation Review](UAOA-Translation-Review) — What this fork is: public course-translation review hub
+- [Review UI](Review-UI) — Static Pages client (Auth, project switcher, review)
+- [Review API](Review-API) — Supabase PostgREST / RPCs / Edge Functions (Python API legacy)
 
 ## Review behavior
-- [Catalog shape](Catalog-Shape) — `data/{locale}.json` leaves, 1020 strings per locale in this checkout
-- [Sticky approvals](Sticky-Approvals) — `enFp` SHA-256 stamps and the 2026-11-11 approval counts
-- [Locale lease](Locale-Lease) — One editor per language, session id, 15 minute default
-- [Markup preservation](Markup-Preservation) — Segment editor that reapplies English HTML on save
+- [Catalog shape](Catalog-Shape) — Nested locale JSON / leaf rules
+- [Sticky approvals](Sticky-Approvals) — `enFp` SHA-256 stamps
+- [Locale lease](Locale-Lease) — One editor per project locale
+- [Markup preservation](Markup-Preservation) — Segment editor for rich_text projects
 
 ## Hosting
-- [Render deployment](Render-Deployment) — Inherited upstream host: free-tier Render plus GitHub Contents commits
-- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Decision: keep the UI, replace Render with Pages and Supabase
+- [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target) — Decision and implementation status
+- [Supabase hub schema](Supabase-Hub-Schema) — Tables, RLS, RPCs
+- [Ingest and credentials](Ingest-And-Credentials) — Edge Functions and first-push flag
+- [Keep-alive workflow](Keep-Alive-Workflow) — Daily restore / activity ping
+- [Render deployment](Render-Deployment) — Legacy upstream host
 
 ## Sources
-- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Claims recorded from `README.md`
+- [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Claims recorded from the original README
