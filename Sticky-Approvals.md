@@ -7,7 +7,9 @@ tags: [approvals]
 
 # Sticky approvals
 
-An approval stays valid only while the English source text for that key still matches the SHA-256 hex stored at approve time (`enFp`, UTF-8, empty string if missing). Re-syncing catalogs does not clear approvals when English is unchanged. Saving a translation clears that key’s approval until the reviewer approves again. Implemented in `approval_util.py` and used by `api/server.py` and `scripts/sync_catalogs.py`.
+An approval stays valid only while the English source text for that key still matches the SHA-256 hex stored at approve time (`en_fp` / legacy `enFp`, UTF-8, empty string if missing). Re-syncing catalogs does not clear approvals when English is unchanged. Saving a translation clears that key’s approval until the reviewer approves again.
+
+On the Supabase hub, `translations.approved_by` is the auth user id and `approved_by_name` is a display-only string set at approve time (GitHub name or email). The stamp UI shows that name plus `approved_at`. Initial import keeps `approved_by` null (UI: “initial import”). Legacy Python code still uses `approval_util.py` / `state/approvals/{locale}.json`.
 
 ## Entry shapes
 

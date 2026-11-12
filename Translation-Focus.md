@@ -30,7 +30,7 @@ One live editor per translation key within a project locale. Replaces the retire
 
 Entering Edit claims the key and heartbeats every 15 seconds while the editor is open. Cancel, Save, module change, or locale change releases. A row held by someone else shows their display name and disables Edit / Approve. Display name comes from the session (GitHub name or email) and is not used for authorization.
 
-Realtime subscriptions for focus rows are not wired yet; peers refresh focus state on locale load until that lands.
+`translation_focus` is in the `supabase_realtime` publication. Peers patch focus pills live while the locale is open (same channel as translation row updates).
 
 ## See also
 

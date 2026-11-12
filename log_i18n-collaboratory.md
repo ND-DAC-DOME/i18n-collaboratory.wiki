@@ -54,3 +54,9 @@ Chronological record of wiki activity.
 - Added `translation_focus` table and claim / release / heartbeat RPCs with 45-second stale takeover
 - Write RPCs refuse a fresh foreign focus; Edit claims a key and heartbeats while open
 - Filed [Translation focus](Translation-Focus); pointed [Locale lease](Locale-Lease) at it as the replacement
+
+## [2026-11-11] update | Live stamps and Realtime
+- by: creinkin via cursor
+- Added `translations.approved_by_name`; approve RPC takes `approver_display`; stamps show the name
+- Added `translations` and `translation_focus` to `supabase_realtime`; Review UI patches rows without reload
+- Updated [Sticky approvals](Sticky-Approvals), [Review UI](Review-UI), and [Translation focus](Translation-Focus)
