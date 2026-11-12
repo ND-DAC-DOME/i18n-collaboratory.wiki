@@ -30,6 +30,8 @@ Auth helpers live in private schema `app` (`is_hub_admin`, `is_project_admin`, `
 
 `authenticated` must have `USAGE` on schema `app`. Without it, the browser fails with `permission denied for schema app` even when RLS would allow the row. The grant is in the hub migration (`postgres`, `service_role`, `authenticated`) and is applied on the live project.
 
+`projects` SELECT allows a hub admin via `app.is_hub_admin()`, or a member via `app.is_project_member()`. It must not be `id IN (SELECT app.member_project_ids())`. That helper's hub-admin branch scans `projects`, and a `STABLE` scan does not see the row of an in-flight `INSERT ... RETURNING` (the shape supabase-js uses for create). Postgres then reports `new row violates row-level security policy for table "projects"` even though the INSERT check passed. The replacement is `20261111201500_projects_select_hub_admin.sql`, applied on the live project.
+
 `public.hub_admins` includes the signed-in GitHub user `creinkin` so that account can create projects. The uuid is in Supabase Auth, not in this wiki. Live ref and secrets: [Hub bootstrap](Hub-Bootstrap).
 
 ## See also
