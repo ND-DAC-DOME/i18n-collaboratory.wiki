@@ -60,3 +60,8 @@ Chronological record of wiki activity.
 - Added `translations.approved_by_name`; approve RPC takes `approver_display`; stamps show the name
 - Added `translations` and `translation_focus` to `supabase_realtime`; Review UI patches rows without reload
 - Updated [Sticky approvals](Sticky-Approvals), [Review UI](Review-UI), and [Translation focus](Translation-Focus)
+
+## [2026-11-11] update | translation_focus grants
+- by: creinkin via cursor
+- Prod failed with `permission denied for table translation_focus` because RLS policies existed without table GRANTs to `authenticated`
+- Applied `GRANT select, insert, update, delete` on live project; recorded on [Translation focus](Translation-Focus)

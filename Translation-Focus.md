@@ -13,7 +13,7 @@ One live editor per translation key within a project locale. Replaces the retire
 
 ## Table
 
-`translation_focus` primary key `(project_id, locale, key)`: `user_id`, `display_name` (display-only), `updated_at`. Members can SELECT; claim / release / heartbeat go through RPCs.
+`translation_focus` primary key `(project_id, locale, key)`: `user_id`, `display_name` (display-only), `updated_at`. Members can SELECT; claim / release / heartbeat go through RPCs. `authenticated` needs table `GRANT`s (select/insert/update/delete) in addition to RLS — missing grants produce `permission denied for table translation_focus`.
 
 ## RPCs
 
