@@ -18,7 +18,7 @@ Sign-in screen: GitHub OAuth and email magic link (SMTP must be configured on Su
 
 Project and hub admins can load catalogs without a site GitHub Action. The Admin modal has **Upload locales**: a folder picker and a zip picker, plus a first-import-only checkbox to mark non-empty translations approved. The client parses JSON files (skips `*.notes.json` and `manifest.json`) and POSTs to the `import-catalog` Edge Function. See [Ingest and credentials](Ingest-And-Credentials). Download zip remains outbound only.
 
-Opening Admin refetches that project row (`locales_path`, repo, branch) before filling the form. Saving replaces the in-memory project list with the row PostgREST returns. Push confirms the **saved** path and says so when the field has unsaved text. Cache-bust `?v=49`.
+Opening Admin refetches that project row (`locales_path`, repo, branch) before filling the form. Saving replaces the in-memory project list with the row PostgREST returns. Push confirms the **saved** path and says so when the field has unsaved text; toast reports commit SHA / file count, or “no translation file changes” when the tip already matches. Cache-bust `app.js?v=50`.
 
 ## Review behavior kept from the fork
 

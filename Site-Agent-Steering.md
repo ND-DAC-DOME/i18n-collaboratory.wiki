@@ -40,7 +40,7 @@ These are the claims a site agent can violate while editing that app:
 - Leaf rule from [Catalog shape](Catalog-Shape): bare string, or `{text, note}` only when `rich_text` is on; nested objects are walked; 0-based arrays use decimal segments including `"0"`; 1-based numbered objects (`"1"`, `"2"`, …) stay objects on export; keys starting with `_` are skipped. Ingest skips `*.notes.json` and `manifest.json`.
 - Sticky approval from [Sticky approvals](Sticky-Approvals): `en_fp` is SHA-256 hex of the English UTF-8 text. Unchanged English keeps the stamp. Changed English is `stale` / `en_source_changed`. Saving a translation clears that key’s approval. Keys removed from English are dropped. A missing `en_fp` is backfilled from current English and kept approved.
 - `initialApproval` (`approved` or `unapproved`, default `unapproved`) applies only while `head_version_hash` is null. The same `versionHash` twice is a no-op.
-- Push-to-repo overwrites `{locale}.json`, writes `manifest.json`, and for `rich_text` off also writes `{locale}.notes.json`. Export includes unapproved and stale text. `manifest.unapproved` counts keys that are missing, unapproved, or stale.
+- Push-to-repo writes **one** Git commit (author/committer `i18n-collaboratory`) with review-locale `{code}.json` files that differ from the branch tip; it does **not** rewrite the source locale. For `rich_text` off it may also write `{code}.notes.json`. `manifest.json` is included only when locale files change. Export includes unapproved and stale text. `manifest.unapproved` counts keys that are missing, unapproved, or stale.
 - Action contract from [Ingest and credentials](Ingest-And-Credentials): secrets `I18N_INGEST_URL` and `I18N_PUSH_SECRET`, variable `I18N_PROJECT_SLUG`, template `scripts/templates/push-catalogs.yml` + `push-catalogs.mjs`.
 - `placeholder_style` is `i18next`, `icu`, `single-brace`, or `auto` (check constraint on `projects`). `{{name}}` stays literal text under `auto`. There is no `mustache` enum value.
 - `rich_text` only for HTML leaves. Reviewers edit words; English tags and link targets are reapplied on save ([Markup preservation](Markup-Preservation)). Markdown catalogs stay `rich_text` off.
@@ -62,6 +62,7 @@ Site agents do not need, and the templates omit: Supabase project ref, anon key,
 - Ingest accepts multi-file locale trees, so the pack/unpack section can shrink.
 - `placeholder_style` gains a value, or placeholder checking starts rejecting mismatched tokens.
 - Push-to-repo starts omitting unapproved strings. The manifest guidance would be wrong.
+- Push-to-repo starts rewriting the source locale again (currently skipped so the site repo owns English).
 - A second consumer needs a behavior the rule forbids (HTML plus a non-flat runtime layout is already allowed: `rich_text` on, plus pack/unpack).
 
 ## See also

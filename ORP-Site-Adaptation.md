@@ -63,7 +63,7 @@ ORP lists such as `ui.edu.labels`, `content.educationSteps`, `content.assessment
 1. Copy pack/unpack from the workbench into ORP `scripts/` (`i18n:pack` / `i18n:unpack`).
 2. Add collaboratory `push-catalogs` Action with `LOCALES_DIR` pointing at packed flat JSON; secrets `I18N_INGEST_URL`, `I18N_PUSH_SECRET`; `PROJECT_SLUG=orp`.
 3. Create hub project `orp`, first Admin upload of `orp-locales.zip` (or `--push` via `upload-example.mjs`). *(done for UAOA ORP on prod)*
-4. Round-trip: hub download or push-to-repo → unpack → `npm run i18n:check` → build.
+4. Round-trip: hub download or push-to-repo → unpack → `npm run i18n:check` → build. Hub push-to-repo does **not** rewrite `en.json` (source locale owned by ORP); prefer keeping `en.json` from git when normalizing a zip too (ORP `docs/i18n.md`).
 5. Keep English wording changes on the ORP legal/parity path; re-ingest so sticky `en_fp` marks stale translations.
 6. Deploy/push the `app.js` module-discovery fix so Pages serves `?v=46`.
 
