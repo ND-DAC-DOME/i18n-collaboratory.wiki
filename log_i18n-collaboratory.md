@@ -31,3 +31,14 @@ Chronological record of wiki activity.
 - Recorded that `CREDENTIALS_ENCRYPTION_KEY` and the four keep-alive Action secrets are set; values stay out of the wiki
 - Recorded the least-privilege PAT: scoped, Project Settings Read-write only (`projects:write` / `project_admin_write`), because restore has no narrower checkbox
 - Noted the keepalive run and live Pages response were not observed from this session, and custom SMTP for magic link was not confirmed
+
+## [2026-11-11] update | Project create RLS
+- by: creinkin via cursor
+- Creating a project as a hub admin failed with `new row violates row-level security policy for table "projects"` because `INSERT ... RETURNING` also applies the SELECT policy, and `member_project_ids()` does not see the new row
+- Replaced `projects_select` so a hub admin is allowed by `is_hub_admin()` directly (`20261111201500_projects_select_hub_admin.sql`), and applied it on `oonwmasekprdsepfyupq`
+
+## [2026-11-11] update | Admin locale upload
+- by: creinkin via cursor
+- Extracted `_shared/applyCatalog.ts`; `ingest` and new JWT `import-catalog` both apply catalogs
+- Admin UI accepts a locales folder or zip and posts trees without the push secret; content SHA-256 is the version hash
+- Documented on [Ingest and credentials](Ingest-And-Credentials) and [Review UI](Review-UI); locale lease still required for writes until the next step

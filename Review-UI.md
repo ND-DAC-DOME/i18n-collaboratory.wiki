@@ -14,6 +14,10 @@ Vanilla static client on GitHub Pages: `index.html`, `config.js`, `hub.js`, `mar
 
 Sign-in screen: GitHub OAuth and email magic link (SMTP must be configured on Supabase for outside addresses). The typed name gate is gone. Reviewer pill shows the GitHub name or email. Project switcher lists memberships; locale dropdown is limited to languages the member may review (admins see all). Admin and Download buttons are for project/hub admins.
 
+## Admin catalog upload
+
+Project and hub admins can load catalogs without a site GitHub Action. The Admin modal has **Upload locales**: a folder picker and a zip picker, plus a first-import-only checkbox to mark non-empty translations approved. The client parses JSON files (skips `*.notes.json` and `manifest.json`) and POSTs to the `import-catalog` Edge Function. See [Ingest and credentials](Ingest-And-Credentials). Download zip remains outbound only.
+
 ## Review behavior kept from the fork
 
 Module sidebar, widget groups, search, optimistic approve queue (~2.5s flush), markup segment editor when `project.rich_text` is true, URL-only leaves hidden. Stale rows show previous English vs new English, then the existing translation. Writes go through Supabase RPCs (`approve_translation_keys`, `save_translation`, …) under RLS and the locale lease — not GitHub Contents commits.
@@ -31,3 +35,4 @@ If Supabase is unreachable, the wake banner says the database is starting and as
 - [Locale lease](Locale-Lease)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
 - [Hub bootstrap](Hub-Bootstrap)
+- [Ingest and credentials](Ingest-And-Credentials)
