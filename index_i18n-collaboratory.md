@@ -37,6 +37,7 @@ Catalog of all wiki pages, organized by category.
 
 ## Site integration
 - [ORP site adaptation](ORP-Site-Adaptation) — Pack/unpack plan for `ORP_Website` locales into hub interchange
+- [Site agent steering](Site-Agent-Steering) — Rule and skill copied into each site repo that uses this hub
 
 ## Sources
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Claims recorded from the original README

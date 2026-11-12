@@ -35,3 +35,4 @@ In this checkout, `flatten_catalog` on `data/en.json` yields 1020 leaves, of whi
 - [Catalog shape](Catalog-Shape)
 - [UAOA Translation Review](UAOA-Translation-Review)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [Site agent steering](Site-Agent-Steering)

@@ -24,6 +24,8 @@ How should `ORP_Website` adopt the collaboratory for translation review while ke
 
 Keep ORP’s `frontend/locales/{lng}/{ui,content}.json` as source of truth. Add pack/unpack scripts and optional GitHub Action ingest. Hub project: slug `orp`, `rich_text` off, mustache/`{{name}}` placeholders; ingest only packed `ui`+`content` (never `structure.json`).
 
+Live `projects.locales_path` for slug `orp` is `frontend/locales` (flat `{code}.json` files, not `{lng}/ui.json`). Push reads that column. The Admin form was reloading the sign-in copy of the row, so a saved `frontend/locales` snapped back to `locales`; saving again from that form writes `locales`, and the next push follows it.
+
 A workbench package was built 2026-11-11 from the ORP checkout at `/Users/creinkin/Projects/ORP_Website/frontend/locales`: gitignored `_workbench/orp-upload/` in the app repo. Measured by `_workbench/orp-upload/validate.mjs` on that package: **1280** flattened source keys; locales **`en`**, **`cs`**; zip + convert/validate/split/upload scripts. Full checklist: `_workbench/orp-upload/ADAPTATION-PLAN.md`.
 
 ## Rejected alternatives

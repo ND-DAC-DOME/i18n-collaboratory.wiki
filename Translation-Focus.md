@@ -38,3 +38,4 @@ Entering Edit claims the key and heartbeats every 15 seconds while the editor is
 - [Review UI](Review-UI)
 - [Supabase hub schema](Supabase-Hub-Schema)
 - [Sticky approvals](Sticky-Approvals)
+- [Site agent steering](Site-Agent-Steering)

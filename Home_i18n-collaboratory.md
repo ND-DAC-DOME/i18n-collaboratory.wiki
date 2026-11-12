@@ -31,6 +31,7 @@ LLM-maintained knowledge base for the multi-project translation review hub (GitH
 
 ### Site integration
 - [ORP site adaptation](ORP-Site-Adaptation) — How `ORP_Website` should pack/unpack for this hub
+- [Site agent steering](Site-Agent-Steering) — What each consumer repo’s agent must keep true
 
 ### Sources
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Operator notes from the original README

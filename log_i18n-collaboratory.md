@@ -96,3 +96,9 @@ Chronological record of wiki activity.
 - `hub.js` `nestFlat` and `_shared/catalog.ts` `nestStrings` now emit arrays only when every sibling key is decimal **and** `"0"` is present; otherwise numbered keys stay objects
 - Added `npm run test:nest`; bumped Pages cache-bust to `hub.js?v=48`; documented on [Catalog shape](Catalog-Shape) and [ORP site adaptation](ORP-Site-Adaptation)
 - Redeployed Edge Function `push` on `oonwmasekprdsepfyupq` (version 4). Zip download still needs the Pages publish of `hub.js?v=48`
+
+## [2026-11-12] fix | Admin locales path snap-back
+- by: creinkin via cursor
+- `orp.locales_path` in Postgres is `frontend/locales` (queried 2026-11-12). The Admin form showed `locales` because `loadProject` replaced the saved row with the project list from sign-in, and opening Admin did not re-read the row. Saving that form writes `locales` back, which is what push uses
+- Save now keeps the returned row; Admin open calls `getProject`; push confirms the saved path (`app.js` / `hub.js`, `?v=49`)
+- Noted on [Review UI](Review-UI) and [ORP site adaptation](ORP-Site-Adaptation)

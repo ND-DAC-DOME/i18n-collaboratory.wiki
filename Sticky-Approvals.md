@@ -65,4 +65,5 @@ The 7 missing from es/sl/sv/fr are the same URL or image leaves the UI hides: `m
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
 - [Supabase hub schema](Supabase-Hub-Schema)
 - [Ingest and credentials](Ingest-And-Credentials)
+- [Site agent steering](Site-Agent-Steering)
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review)
