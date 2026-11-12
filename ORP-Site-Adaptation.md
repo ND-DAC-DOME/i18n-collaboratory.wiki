@@ -52,6 +52,10 @@ A workbench package was built 2026-11-11 from the ORP checkout at `/Users/creink
 
 First Admin upload of the workbench zip succeeded (`head_version_hash` matched content SHA; **1280** `source_strings` / translations, prefixes `ui` + `content`). The review UI still showed “Common UI · 0 strings” because `MODULE_ORDER` only listed elearning prefixes and never rendered `ui` / `content` module buttons. Fixed in `app.js` to list every top-level key segment present in the catalog (cache-bust `?v=46`). Not a role/RLS issue — project admins already see all locales.
 
+## Numbered-object export (2026-11-11)
+
+ORP lists such as `ui.edu.labels`, `content.educationSteps`, `content.assessment.sections`, and `content.homePage.why.bullets` are **1-based objects** (`"1"`, `"2"`, …), not arrays. Hub export incorrectly rebuilt them as `[null, …]` until `nestFlat` / `nestStrings` required a `"0"` sibling before choosing an array (see [Catalog shape](Catalog-Shape)). After hub Pages + `push` deploy, ORP’s `i18n:normalize` repair for leading-null arrays should be unnecessary for new downloads.
+
 ## ORP work remaining
 
 1. Copy pack/unpack from the workbench into ORP `scripts/` (`i18n:pack` / `i18n:unpack`).
@@ -67,3 +71,4 @@ First Admin upload of the workbench zip succeeded (`head_version_hash` matched c
 - [Catalog shape](Catalog-Shape)
 - [Hub bootstrap](Hub-Bootstrap)
 - [Markup preservation](Markup-Preservation)
+- [Site agent steering](Site-Agent-Steering)

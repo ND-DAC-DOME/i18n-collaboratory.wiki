@@ -13,7 +13,19 @@ Learner-facing strings live in `data/{locale}.json`. Locales in this repo: `en`,
 
 A leaf is an object whose keys are only `text` (string) and optional `note`. Nested objects that contain `text` plus other fields (for example scenario groups with `text`, `ok`, and `bad`) are walked, not treated as one string. Keys starting with `_` are skipped. A bare string that is not named `note` is also a leaf. Dotted paths index arrays by decimal index (`links.act.items.0.text`).
 
-`approval_util.flatten_catalog` and the same walk in `app.js` implement this. `set_by_path` in `api/server.py` writes a translation back: an existing string stays a string; an existing `{text,…}` object keeps its other keys (including `note`) and replaces `text`.
+`approval_util.flatten_catalog` and the same walk in Edge `flattenCatalog` / site validators implement this. `set_by_path` in `api/server.py` writes a translation back: an existing string stays a string; an existing `{text,…}` object keeps its other keys (including `note`) and replaces `text`.
+
+## Nest / export shape (objects vs arrays)
+
+Flatten stores every path as dotted string keys. On Admin zip download (`hub.js` `nestFlat`) and push-to-repo (`catalog.ts` `nestStrings`), the tree is rebuilt:
+
+| Sibling keys under a node | Exported JSON shape |
+|---|---|
+| All decimal **and** includes `"0"` | JSON **array** (true 0-based list from ingest) |
+| All decimal but **no** `"0"` (e.g. `"1"`,`"2"`,…) | JSON **object** with those string keys |
+| Any non-decimal sibling | JSON **object** |
+
+Sites such as ORP use 1-based numbered objects so list items deep-merge with `structure.json` and fall back per key. Before this rule, nest treated any numeric next segment as an array, so `{ "1": A, "2": B }` became `[null, A, B]`. Fixed 2026-11-11; cover with `npm run test:nest`. Edge Function `push` on `oonwmasekprdsepfyupq` is version 4 with this rule. Admin zip download follows `hub.js` after Pages serves `?v=48`.
 
 Top-level modules in `data/en.json`: `common`, `survey`, `m1`, `m2`, `m3`, `m4`, `m5`, `summary`, `embeds`, `player`, `welcome`, `course`.
 
@@ -45,3 +57,4 @@ Same leaf count per locale means the trees match at the flattened-key level in t
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
 - [ORP site adaptation](ORP-Site-Adaptation)
+- [Site agent steering](Site-Agent-Steering)

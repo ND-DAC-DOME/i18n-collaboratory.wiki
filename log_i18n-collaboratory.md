@@ -83,3 +83,16 @@ Chronological record of wiki activity.
 - Toolbar toggle hides approved strings; module sidebar shows only modules with remaining work; URL `?todo=1`
 - Stats always include a to-do count; cache-bust `?v=47`
 - Documented on [Review UI](Review-UI)
+
+## [2026-11-11] create | Site agent steering
+- by: creinkin via cursor
+- Filed [Site agent steering](Site-Agent-Steering): a 30-line always-on rule plus a 72-line skill, copied from `scripts/templates/cursor/` into each consumer repo
+- Recorded what the site agent must keep (interchange, leaf rule, `en_fp`, first-push `initialApproval`, export of unapproved text, `placeholder_style` enum, `rich_text` only for HTML) and what stays in this wiki (secrets, RLS, markup segment separator, measured catalog counts)
+- Linked the templates from the README “Loading catalogs” section
+
+## [2026-11-11] fix | 1-based numbered objects on export
+- by: creinkin via cursor
+- ORP reported Admin/push export turning `{ "1":…, "2":… }` into `[null, …]` for paths such as `ui.edu.labels` and `content.educationSteps`
+- `hub.js` `nestFlat` and `_shared/catalog.ts` `nestStrings` now emit arrays only when every sibling key is decimal **and** `"0"` is present; otherwise numbered keys stay objects
+- Added `npm run test:nest`; bumped Pages cache-bust to `hub.js?v=48`; documented on [Catalog shape](Catalog-Shape) and [ORP site adaptation](ORP-Site-Adaptation)
+- Redeployed Edge Function `push` on `oonwmasekprdsepfyupq` (version 4). Zip download still needs the Pages publish of `hub.js?v=48`
