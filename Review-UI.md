@@ -8,7 +8,7 @@ tags: [frontend, static, supabase]
 
 # Review UI
 
-Vanilla static client on GitHub Pages: `index.html`, `config.js`, `hub.js`, `markup.js`, `app.js`, `styles.css`, plus `vendor/supabase.min.js` and `vendor/jszip.min.js`. No bundler. Query params `?project=&locale=` are the router.
+Vanilla static client on GitHub Pages: `index.html`, `config.js`, `hub.js`, `markup.js`, `app.js`, `styles.css`, plus `vendor/supabase.min.js` and `vendor/jszip.min.js`. No bundler. Query params `?project=&locale=&todo=` are the router (`todo=1` turns on to-do only).
 
 ## Auth and chrome
 
@@ -20,7 +20,7 @@ Project and hub admins can load catalogs without a site GitHub Action. The Admin
 
 ## Review behavior kept from the fork
 
-Module sidebar, widget groups, search, optimistic approve queue (~2.5s flush), markup segment editor when `project.rich_text` is true, URL-only leaves hidden. Stale rows show previous English vs new English, then the existing translation. Writes go through Supabase RPCs (`approve_translation_keys`, `save_translation`, …) under RLS and `app.can_review` — not GitHub Contents commits. The exclusive locale lease UI is gone; see [Locale lease](Locale-Lease). Per-key editing uses [Translation focus](Translation-Focus).
+Module sidebar is built from **top-level key prefixes present in the catalog** (preferred elearning order first, then extras such as ORP `ui` / `content`). Widget groups, search, optimistic approve queue (~2.5s flush), markup segment editor when `project.rich_text` is true, URL-only leaves hidden. Toolbar **To-do only** hides approved strings (keeps unapproved + stale), shrinks the module list to modules that still have work, and syncs `?todo=1`. Stats show a to-do count even when the filter is off. Stale rows show previous English vs new English, then the existing translation. Writes go through Supabase RPCs (`approve_translation_keys`, `save_translation`, …) under RLS and `app.can_review` — not GitHub Contents commits. The exclusive locale lease UI is gone; see [Locale lease](Locale-Lease). Per-key editing uses [Translation focus](Translation-Focus).
 
 While a locale is open, the client subscribes to Realtime `postgres_changes` on `translations` and `translation_focus` for the project and patches the in-memory row without a full catalog reload. Events this tab just wrote are ignored for a short window. Approval stamps show `approved_by_name` when present; see [Sticky approvals](Sticky-Approvals).
 

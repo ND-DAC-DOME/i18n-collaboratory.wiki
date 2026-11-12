@@ -77,3 +77,9 @@ Chronological record of wiki activity.
 - Prod ORP upload had 1280 keys but UI showed Common UI · 0 strings because sidebar only walked hardcoded elearning `MODULE_ORDER`
 - `app.js` now lists every top-level key segment present (`ui`, `content`, …) and defaults to the first nonempty module; bumped Pages `?v=46`
 - Noted on [ORP site adaptation](ORP-Site-Adaptation)
+
+## [2026-11-11] update | To-do only review filter
+- by: creinkin via cursor
+- Toolbar toggle hides approved strings; module sidebar shows only modules with remaining work; URL `?todo=1`
+- Stats always include a to-do count; cache-bust `?v=47`
+- Documented on [Review UI](Review-UI)
