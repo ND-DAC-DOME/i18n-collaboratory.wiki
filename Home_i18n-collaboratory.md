@@ -29,6 +29,9 @@ LLM-maintained knowledge base for the multi-project translation review hub (GitH
 - [Hub bootstrap](Hub-Bootstrap) — Live project, secrets, and PAT scope
 - [Render deployment](Render-Deployment) — Legacy upstream host
 
+### Site integration
+- [ORP site adaptation](ORP-Site-Adaptation) — How `ORP_Website` should pack/unpack for this hub
+
 ### Sources
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Operator notes from the original README
 

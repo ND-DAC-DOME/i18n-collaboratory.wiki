@@ -35,5 +35,8 @@ Catalog of all wiki pages, organized by category.
 - [Hub bootstrap](Hub-Bootstrap) — Live project ref, secret names, least-privilege PAT
 - [Render deployment](Render-Deployment) — Legacy upstream host
 
+## Site integration
+- [ORP site adaptation](ORP-Site-Adaptation) — Pack/unpack plan for `ORP_Website` locales into hub interchange
+
 ## Sources
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review) — Claims recorded from the original README

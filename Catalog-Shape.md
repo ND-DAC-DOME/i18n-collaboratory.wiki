@@ -44,3 +44,4 @@ Same leaf count per locale means the trees match at the flattened-key level in t
 - [Review API](Review-API)
 - [Readme — UAOA Translation Review](Readme-UAOA-Translation-Review)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [ORP site adaptation](ORP-Site-Adaptation)

@@ -65,3 +65,9 @@ Chronological record of wiki activity.
 - by: creinkin via cursor
 - Prod failed with `permission denied for table translation_focus` because RLS policies existed without table GRANTs to `authenticated`
 - Applied `GRANT select, insert, update, delete` on live project; recorded on [Translation focus](Translation-Focus)
+
+## [2026-11-11] create | ORP site adaptation workbench
+- by: creinkin via cursor
+- Copied `ORP_Website/frontend/locales` (`en`, `cs`) into gitignored `_workbench/orp-original/` and merged to collaboratory flat `locales/{lng}.json` (1280 keys, `ui`+`content` namespaces)
+- Validated flatten parity, zip + dry-run ingest payload; round-trip split restores ORP two-file layout
+- Filed [ORP site adaptation](ORP-Site-Adaptation); full checklist in `_workbench/orp-upload/ADAPTATION-PLAN.md`

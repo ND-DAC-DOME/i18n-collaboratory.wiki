@@ -1,0 +1,64 @@
+---
+type: decision
+up: "[[Ingest-And-Credentials]]"
+related: "[[Catalog-Shape]]"
+decided_at: 2026-11-11
+tags: [orp, ingest, site-integration]
+---
+
+# ORP site adaptation
+
+Plan for wiring the UAOA Organisational Readiness Platform (`ORP_Website`) into this collaboratory without changing ORP’s runtime locale layout.
+
+## Question
+
+How should `ORP_Website` adopt the collaboratory for translation review while keeping its static build and two-file-per-locale catalogs?
+
+## Options considered
+
+1. **Rewrite ORP to flat `{lng}.json` only** — Hub-native; breaks existing build/`i18n:check`/docs; large app change.
+2. **Teach hub ingest to accept `{lng}/ui.json` + `content.json` trees** — Convenient for ORP alone; special-cases one site in shared Edge Functions.
+3. **Pack/unpack interchange (chosen)** — ORP stays source of truth; thin scripts merge to flat files for Admin/Action ingest and split on the way back.
+
+## Decision
+
+Keep ORP’s `frontend/locales/{lng}/{ui,content}.json` as source of truth. Add pack/unpack scripts and optional GitHub Action ingest. Hub project: slug `orp`, `rich_text` off, mustache/`{{name}}` placeholders; ingest only packed `ui`+`content` (never `structure.json`).
+
+A workbench package was built 2026-11-11 from the ORP checkout at `/Users/creinkin/Projects/ORP_Website/frontend/locales`: gitignored `_workbench/orp-upload/` in the app repo. Measured by `_workbench/orp-upload/validate.mjs` on that package: **1280** flattened source keys; locales **`en`**, **`cs`**; zip + convert/validate/split/upload scripts. Full checklist: `_workbench/orp-upload/ADAPTATION-PLAN.md`.
+
+## Rejected alternatives
+
+- Flat-only ORP catalogs: unnecessary runtime churn for a format difference the hub does not require at rest in the site repo.
+- Hub multi-file ingest: couples shared Edge Functions to one site’s folder layout; other sites already use one file per locale.
+
+## Revisit triggers
+
+- A second site needs multi-namespace folders the same way (generalize pack into the hub templates).
+- ORP adopts HTML leaves and needs `rich_text` / `markup.js` (revisit marker preservation vs markdown).
+- Hub push-to-repo gains first-class multi-file locale trees (then unpack may shrink).
+
+## Key facts from the sample package
+
+| Fact | Value (workbench validate 2026-11-11) |
+|---|---|
+| Flattened source keys | 1280 (`ui.*` + `content.*`) |
+| Locales present in source checkout | `en`, `cs` |
+| Planned in ORP `i18n.config.json` | also `sv`, `es`, `sl`, `fr` |
+| Empty intentional English leaf | `content.educationSteps.3.formsIntro` |
+| Markup | ORP markdown markers / links — not HTML `markup.js` |
+| Round-trip | `split-back.mjs` restores `ui.json` / `content.json` (diff-checked) |
+
+## ORP work remaining
+
+1. Copy pack/unpack from the workbench into ORP `scripts/` (`i18n:pack` / `i18n:unpack`).
+2. Add collaboratory `push-catalogs` Action with `LOCALES_DIR` pointing at packed flat JSON; secrets `I18N_INGEST_URL`, `I18N_PUSH_SECRET`; `PROJECT_SLUG=orp`.
+3. Create hub project `orp`, first Admin upload of `orp-locales.zip` (or `--push` via `upload-example.mjs`).
+4. Round-trip: hub download or push-to-repo → unpack → `npm run i18n:check` → build.
+5. Keep English wording changes on the ORP legal/parity path; re-ingest so sticky `en_fp` marks stale translations.
+
+## See also
+
+- [Ingest and credentials](Ingest-And-Credentials)
+- [Catalog shape](Catalog-Shape)
+- [Hub bootstrap](Hub-Bootstrap)
+- [Markup preservation](Markup-Preservation)
