@@ -42,3 +42,9 @@ Chronological record of wiki activity.
 - Extracted `_shared/applyCatalog.ts`; `ingest` and new JWT `import-catalog` both apply catalogs
 - Admin UI accepts a locales folder or zip and posts trees without the push secret; content SHA-256 is the version hash
 - Documented on [Ingest and credentials](Ingest-And-Credentials) and [Review UI](Review-UI); locale lease still required for writes until the next step
+
+## [2026-11-11] update | Locale lease retired
+- by: creinkin via cursor
+- `approve_translation_keys`, `save_translation`, and `unapprove_translation_key` no longer call `require_lease_holder`; only `app.can_review`
+- Removed Start Review / Release / lock pill from the static UI; `canEdit` follows assigned locales
+- Rewrote [Locale lease](Locale-Lease); noted per-cell focus is not shipped yet

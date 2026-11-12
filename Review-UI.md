@@ -20,7 +20,7 @@ Project and hub admins can load catalogs without a site GitHub Action. The Admin
 
 ## Review behavior kept from the fork
 
-Module sidebar, widget groups, search, optimistic approve queue (~2.5s flush), markup segment editor when `project.rich_text` is true, URL-only leaves hidden. Stale rows show previous English vs new English, then the existing translation. Writes go through Supabase RPCs (`approve_translation_keys`, `save_translation`, …) under RLS and the locale lease — not GitHub Contents commits.
+Module sidebar, widget groups, search, optimistic approve queue (~2.5s flush), markup segment editor when `project.rich_text` is true, URL-only leaves hidden. Stale rows show previous English vs new English, then the existing translation. Writes go through Supabase RPCs (`approve_translation_keys`, `save_translation`, …) under RLS and `app.can_review` — not GitHub Contents commits. The exclusive locale lease UI is gone; see [Locale lease](Locale-Lease).
 
 If Supabase is unreachable, the wake banner says the database is starting and asks to retry. The browser does not call Management API restore. See [Keep-alive workflow](Keep-Alive-Workflow).
 

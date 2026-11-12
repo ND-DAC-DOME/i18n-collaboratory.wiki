@@ -3,31 +3,20 @@ type: concept
 up: "[[UAOA-Translation-Review]]"
 partOf: "[[UAOA-Translation-Review]]"
 dependsOn: "[[Review-API]]"
-tags: [locking]
+tags: [locking, retired]
 ---
 
 # Locale lease
 
-One active editor per review locale. Others can read. A lease is `state/locks/{locale}.json` (or JSON `null` when released). The server treats a lock as absent when `until` is in the past.
+Exclusive one-editor-per-locale checkout is **retired**. Approve, unapprove, and save no longer call `require_lease_holder`. Writes are gated only by `app.can_review` (project admin, hub admin, or reviewer assigned that locale). The header no longer shows Start Review / Release / lock pill; anyone who may review the open locale can edit immediately.
 
-## Record
+The `locale_leases` table and claim / heartbeat / release RPCs remain in the schema but the static client does not call them. Old lease rows are harmless.
 
-```json
-{
-  "holder": "Reviewer Name",
-  "sessionId": "s-…",
-  "until": "2026-11-11T18:00:00Z",
-  "claimedAt": "2026-11-11T17:45:00Z"
-}
-```
+Per-cell focus (who is editing a single key) is the intended replacement for avoiding collisions; that work is not in the product yet. Until it lands, concurrent edits on the same key can overwrite each other.
 
-`sessionId` is the browser session, not a user account. The same person in two tabs has two ids. Claim succeeds only when there is no live lock or the caller’s `sessionId` already holds it. A different holder gets `acquired: false` and the current lock; the response still includes approvals. Name must be at least 2 characters. Requested minutes are clamped to 5–180. The client sends `leaseMinutes` from config, which is 15.
+## History
 
-Heartbeat (`POST /api/lock/heartbeat`) extends `until` only for the holding `sessionId`. The client heartbeats every 120 seconds while `canEdit` is true. If the response says `acquired: false`, the UI drops edit rights. Release (`POST /api/lock/release`) writes `null` only when the session matches, then the UI stays view-only until **Start Review**. On `pagehide`, the client skips the release beacon if an approval batch is still being written, and the lease expires on its own.
-
-Mutations that require the holder: approve, approve-batch, unapprove, and translation save (`require_holder`). Catalog and approval reads do not. `loadLocale` paints catalogs before claim; a failed claim leaves the page read-only instead of blank.
-
-Production leases are Postgres rows (`locale_leases`) updated by RPCs — not git commits. The legacy Python server still commits on claim/heartbeat when `USE_GITHUB` is on; that path is not the hub backend.
+Previously one active editor per review locale held a timed lease (`locale_leases`, 5–180 minutes, default 15) with heartbeat while the tab was open. Mutations required the holder. Legacy filesystem / GitHub Contents backends stored `state/locks/{locale}.json`.
 
 ## See also
 
@@ -37,3 +26,4 @@ Production leases are Postgres rows (`locale_leases`) updated by RPCs — not gi
 - [Supabase hub schema](Supabase-Hub-Schema)
 - [Render deployment](Render-Deployment)
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
+- [Ingest and credentials](Ingest-And-Credentials)
