@@ -71,3 +71,9 @@ Chronological record of wiki activity.
 - Copied `ORP_Website/frontend/locales` (`en`, `cs`) into gitignored `_workbench/orp-original/` and merged to collaboratory flat `locales/{lng}.json` (1280 keys, `ui`+`content` namespaces)
 - Validated flatten parity, zip + dry-run ingest payload; round-trip split restores ORP two-file layout
 - Filed [ORP site adaptation](ORP-Site-Adaptation); full checklist in `_workbench/orp-upload/ADAPTATION-PLAN.md`
+
+## [2026-11-11] update | Module list from catalog prefixes
+- by: creinkin via cursor
+- Prod ORP upload had 1280 keys but UI showed Common UI · 0 strings because sidebar only walked hardcoded elearning `MODULE_ORDER`
+- `app.js` now lists every top-level key segment present (`ui`, `content`, …) and defaults to the first nonempty module; bumped Pages `?v=46`
+- Noted on [ORP site adaptation](ORP-Site-Adaptation)

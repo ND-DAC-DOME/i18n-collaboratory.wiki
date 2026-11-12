@@ -48,13 +48,18 @@ A workbench package was built 2026-11-11 from the ORP checkout at `/Users/creink
 | Markup | ORP markdown markers / links — not HTML `markup.js` |
 | Round-trip | `split-back.mjs` restores `ui.json` / `content.json` (diff-checked) |
 
+## Hub UI note (2026-11-11)
+
+First Admin upload of the workbench zip succeeded (`head_version_hash` matched content SHA; **1280** `source_strings` / translations, prefixes `ui` + `content`). The review UI still showed “Common UI · 0 strings” because `MODULE_ORDER` only listed elearning prefixes and never rendered `ui` / `content` module buttons. Fixed in `app.js` to list every top-level key segment present in the catalog (cache-bust `?v=46`). Not a role/RLS issue — project admins already see all locales.
+
 ## ORP work remaining
 
 1. Copy pack/unpack from the workbench into ORP `scripts/` (`i18n:pack` / `i18n:unpack`).
 2. Add collaboratory `push-catalogs` Action with `LOCALES_DIR` pointing at packed flat JSON; secrets `I18N_INGEST_URL`, `I18N_PUSH_SECRET`; `PROJECT_SLUG=orp`.
-3. Create hub project `orp`, first Admin upload of `orp-locales.zip` (or `--push` via `upload-example.mjs`).
+3. Create hub project `orp`, first Admin upload of `orp-locales.zip` (or `--push` via `upload-example.mjs`). *(done for UAOA ORP on prod)*
 4. Round-trip: hub download or push-to-repo → unpack → `npm run i18n:check` → build.
 5. Keep English wording changes on the ORP legal/parity path; re-ingest so sticky `en_fp` marks stale translations.
+6. Deploy/push the `app.js` module-discovery fix so Pages serves `?v=46`.
 
 ## See also
 
