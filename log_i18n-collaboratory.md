@@ -102,3 +102,9 @@ Chronological record of wiki activity.
 - `orp.locales_path` in Postgres is `frontend/locales` (queried 2026-11-12). The Admin form showed `locales` because `loadProject` replaced the saved row with the project list from sign-in, and opening Admin did not re-read the row. Saving that form writes `locales` back, which is what push uses
 - Save now keeps the returned row; Admin open calls `getProject`; push confirms the saved path (`app.js` / `hub.js`, `?v=49`)
 - Noted on [Review UI](Review-UI) and [ORP site adaptation](ORP-Site-Adaptation)
+
+## [2026-11-12] update | Push-to-repo single tree commit
+- by: creinkin via cursor
+- `push` Edge Function now uses Git Data API (blobs → tree → commit → ref) with fixed author/committer `i18n-collaboratory` / `i18n-collaboratory@users.noreply.github.com`, instead of N Contents API PUTs
+- Skips rewriting the source locale; only commits review-locale files (and `manifest.json`) that differ from the branch tip; returns `unchanged` when nothing changed
+- Documented on [Ingest and credentials](Ingest-And-Credentials); site templates and [Site agent steering](Site-Agent-Steering) / [ORP site adaptation](ORP-Site-Adaptation) / [Review UI](Review-UI) updated (`app.js?v=50`)
