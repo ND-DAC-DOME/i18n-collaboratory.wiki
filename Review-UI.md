@@ -36,3 +36,4 @@ If Supabase is unreachable, the wake banner says the database is starting and as
 - [GitHub Pages and Supabase target](GitHub-Pages-Supabase-Target)
 - [Hub bootstrap](Hub-Bootstrap)
 - [Ingest and credentials](Ingest-And-Credentials)
+- [Translation focus](Translation-Focus)

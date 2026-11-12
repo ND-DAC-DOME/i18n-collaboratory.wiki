@@ -23,7 +23,8 @@ Catalog of all wiki pages, organized by category.
 ## Review behavior
 - [Catalog shape](Catalog-Shape) — Nested locale JSON / leaf rules
 - [Sticky approvals](Sticky-Approvals) — `enFp` SHA-256 stamps
-- [Locale lease](Locale-Lease) — One editor per project locale
+- [Locale lease](Locale-Lease) — Retired exclusive locale checkout
+- [Translation focus](Translation-Focus) — One live editor per translation key
 - [Markup preservation](Markup-Preservation) — Segment editor for rich_text projects
 
 ## Hosting

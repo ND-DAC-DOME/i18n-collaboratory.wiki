@@ -12,7 +12,7 @@ Exclusive one-editor-per-locale checkout is **retired**. Approve, unapprove, and
 
 The `locale_leases` table and claim / heartbeat / release RPCs remain in the schema but the static client does not call them. Old lease rows are harmless.
 
-Per-cell focus (who is editing a single key) is the intended replacement for avoiding collisions; that work is not in the product yet. Until it lands, concurrent edits on the same key can overwrite each other.
+Per-cell focus is the replacement: see [Translation focus](Translation-Focus).
 
 ## History
 

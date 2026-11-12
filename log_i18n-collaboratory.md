@@ -48,3 +48,9 @@ Chronological record of wiki activity.
 - `approve_translation_keys`, `save_translation`, and `unapprove_translation_key` no longer call `require_lease_holder`; only `app.can_review`
 - Removed Start Review / Release / lock pill from the static UI; `canEdit` follows assigned locales
 - Rewrote [Locale lease](Locale-Lease); noted per-cell focus is not shipped yet
+
+## [2026-11-11] create | Translation focus
+- by: creinkin via cursor
+- Added `translation_focus` table and claim / release / heartbeat RPCs with 45-second stale takeover
+- Write RPCs refuse a fresh foreign focus; Edit claims a key and heartbeats while open
+- Filed [Translation focus](Translation-Focus); pointed [Locale lease](Locale-Lease) at it as the replacement
